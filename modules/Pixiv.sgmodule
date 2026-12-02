@@ -1,0 +1,12 @@
+#!name=Pixiv 去广告
+#!desc=Pixiv 登录响应中的广告配置。
+#!category=去广告
+#!version=2026.12.02.1
+#!homepage=https://github.com/Imyukehan/surge-adblock
+#!author=Imyukehan; upstream: Biliverse, yfamilys, ddgksf2013, app2smile, blackmatrix7, deezertidal
+
+[Script]
+Adblock.pixivAds=type=http-response,pattern=^https?:\/\/oauth\.secure\.pixiv\.net\/(auth\/token),requires-body=1,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/pixivAds.js
+
+[MITM]
+hostname = %APPEND% oauth.secure.pixiv.net

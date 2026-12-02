@@ -1,0 +1,17 @@
+#!name=阿里系兼容
+#!desc=阿里系共用的 AMDC 调度处理和广告素材规则，按需启用。
+#!category=去广告
+#!version=2026.12.02.1
+#!homepage=https://github.com/Imyukehan/surge-adblock
+#!author=Imyukehan; upstream: Biliverse, yfamilys, ddgksf2013, app2smile, blackmatrix7, deezertidal
+
+[Map Local]
+^https?://(gw|heic)\.alicdn\.com/imgextra/\w{2}/[\w!]+-\d-tps-\d{3,4}-\d{4}\.jpg_(1\d{3}|9\d{2})x(1\d{3}|9\d{2})q\d0\.jpg_\.(heic|webp)$ data-type=text data="  " status-code=200
+^https?://gw\.alicdn\.com/imgextra/\w{2}/[\w!]+-\d-tps-\d{3}-\d{4}\.(jpg|png)$ data-type=text data="  " status-code=200
+
+[Script]
+Adblock.amdc=type=http-response,pattern=^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)(\.[a-zA-Z0-9_-]+)?(\.[a-zA-Z0-9_-]+)?(\.[a-zA-Z0-9_-]+)?(:\d+)?\/amdc\/mobileDispatch,requires-body=1,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js
+Adblock.amdc2=type=http-response,pattern=^http:\/\/amdc\.m\.taobao\.com,requires-body=1,script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js
+
+[MITM]
+hostname = %APPEND% gw.alicdn.com, heic.alicdn.com

@@ -1,18 +1,14 @@
-// Run with the pinned response.bundle.js path as the first argument.
+// Run with the current upstream response.bundle.js path as the first argument.
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const crypto = require('node:crypto');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const moduleText = fs.readFileSync(path.join(root, 'Domestic-Adblock.sgmodule'), 'utf8');
+const moduleText = fs.readFileSync(path.join(root, 'modules', 'Bilibili.sgmodule'), 'utf8');
 const rule = moduleText.split('\n').find(line => line.startsWith('Adblock.Bili.view.'));
 const pattern = new RegExp(rule.match(/pattern=([^,]+)/)[1]);
 const argument = rule.split('argument=')[1];
 const script = fs.readFileSync(process.argv[2], 'utf8');
-const source = JSON.parse(fs.readFileSync(path.join(root, 'sources.json'))).scripts
-  .find(source => source.name === 'bilibili-response-0.7.5.js');
-assert.equal(crypto.createHash('sha256').update(script).digest('hex'), source.sha256);
 const rpc = '/bilibili.app.viewunite.v1.View/PlayPause';
 const frame = new Uint8Array([0, 0, 0, 0, 2, 8, 1]);
 function run(url, enabled = true, input = frame) {

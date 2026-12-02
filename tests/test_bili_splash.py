@@ -1,25 +1,36 @@
-"""Regression for the splash list missed by Biliverse 0.7.3. Requires jq."""
+"""Exercise the Surge JQ rule with representative Bilibili splash responses."""
 from pathlib import Path
 import json
 import re
 import shlex
 import subprocess
 
-module = (Path(__file__).resolve().parents[1] / "Domestic-Adblock.sgmodule").read_text()
+module = (Path(__file__).resolve().parents[1] / "modules/Bilibili.sgmodule").read_text()
 line = next(line for line in module.splitlines() if line.startswith("http-response-jq "))
 _, pattern, expression = line.split(maxsplit=2)
 expression = shlex.split(expression)[0]
+feed_script = next(line for line in module.splitlines() if line.startswith("Adblock.Bili.response.json"))
+feed_pattern = re.search(r"pattern=([^,]+)", feed_script)[1]
 
 for host in ("app.bilibili.com", "app.biliapi.net"):
-    for path in ("show", "list", "brand/list", "event/list2"):
+    for path in ("splash/show", "splash/list", "splash/brand/list", "splash/event/list2", "index/splash"):
         for suffix in ("", "?build=999999"):
-            assert re.search(pattern, f"https://{host}/x/v2/splash/{path}{suffix}")
+            url = f"https://{host}/x/v2/{path}{suffix}"
+            assert re.search(pattern, url), url
+            assert not re.search(feed_pattern, url), url
+
+for path in ("feed/index", "feed/index/story", "feed/index/relate/story"):
+    url = f"https://app.bilibili.com/x/v2/{path}?idx=0"
+    assert re.search(feed_pattern, url), url
+    assert not re.search(pattern, url), url
+
 for url in (
-    "https://app.bilibili.com/x/v2/feed/index?idx=0",
     "https://app.bilibili.com/x/v2/splash/list_extra",
+    "https://app.bilibili.com/x/v2/index/splash/other",
     "https://unrelated.example/x/v2/splash/list",
 ):
     assert not re.search(pattern, url), url
+
 
 def rewrite(body):
     result = subprocess.run(
@@ -28,27 +39,65 @@ def rewrite(body):
     )
     return json.loads(result.stdout)
 
-for message in ("0", "OK"):
-    body = {"code": 0, "message": message, "ttl": 1, "data": {
-        "list": [{"id": 123, "card_type": 39, "thumb": "https://example.invalid/ad.jpg"}],
-        "max_time": 30, "min_interval": 3600, "pull_interval": 900,
-        "keep_ids": [101, 102, 103], "splash_request_id": "fixture",
+
+body = {
+    "code": 0,
+    "message": "OK",
+    "ttl": 1,
+    "data": {
+        "list": [
+            {
+                "id": 123, "duration": 5, "begin_time": 1, "end_time": 9,
+                "enable_pre_download": True, "name": "advertisement",
+            },
+            {"id": 456},
+            None,
+        ],
+        "keep_ids": [123, 456],
+        "show": [123],
+        "preload": {"id": 123},
+        "account": {},
+        "event_list": [],
+        "max_time": 30,
+        "min_interval": 3600,
+        "pull_interval": 900,
+        "splash_request_id": "fixture",
         "other_config": {"enabled": True},
-    }}
-    expected = json.loads(json.dumps(body))
-    expected["data"]["list"] = []
-    expected["data"]["keep_ids"] = []
-    assert rewrite(body) == expected
+    },
+}
+expected = {
+    "code": 0,
+    "message": "OK",
+    "ttl": 1,
+    "data": {
+        "list": [
+            {
+                "id": 123, "duration": 0, "begin_time": 2524579200, "end_time": 2524665599,
+                "enable_pre_download": False, "name": "advertisement",
+            },
+            {"id": 456},
+            None,
+        ],
+        "keep_ids": [123, 456],
+        "max_time": 0,
+        "min_interval": 31536000,
+        "pull_interval": 31536000,
+        "splash_request_id": "fixture",
+        "other_config": {"enabled": True},
+    },
+}
+assert rewrite(body) == expected
+assert rewrite(expected) == expected
+assert rewrite({**body, "code": "0"}) == {**expected, "code": "0"}
 
-for keep_ids in ([101, 102], [], None):
-    body = {"code": 0, "message": "OK", "data": {"list": [], "keep_ids": keep_ids, "max_time": 30}}
-    assert rewrite(body) == {"code": 0, "message": "OK", "data": {"list": [], "keep_ids": [], "max_time": 30}}
-
-for body in (
+for payload in (
+    [],
+    None,
     {"code": 0, "data": {"list": []}},
-    {"code": 0, "data": {"other_config": True}},
+    {"code": 0, "data": {"list": [{"id": 999}], "pull_interval": "unrecognized"}},
+    {"code": -400, "data": {"list": [{"id": 999, "duration": 5}]}},
     {"code": -400, "message": "request error", "data": None},
     {"code": -400, "message": "request error"},
 ):
-    assert rewrite(body) == body
-print("OK: splash lists and retained IDs cleared; other fields, error responses and feed routing preserved")
+    assert rewrite(payload) == payload
+print("OK: five splash endpoints disable presentation and prefetch, preserve IDs and leave feed filtering separate")

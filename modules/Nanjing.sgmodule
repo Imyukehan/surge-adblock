@@ -1,0 +1,12 @@
+#!name=我的南京去广告
+#!desc=我的南京开屏图片。
+#!category=去广告
+#!version=2026.12.02.1
+#!homepage=https://github.com/Imyukehan/surge-adblock
+#!author=Imyukehan; upstream: Biliverse, yfamilys, ddgksf2013, app2smile, blackmatrix7, deezertidal
+
+[URL Rewrite]
+^https?:\/\/m\.mynj\.cn:\d+\/znmh_FEP\/loadpic\.jsp.*ad_pic.*open _ reject
+
+[MITM]
+hostname = %APPEND% m.mynj.cn

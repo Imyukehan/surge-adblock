@@ -1,0 +1,16 @@
+#!name=闲鱼去广告
+#!desc=闲鱼开屏和商品详情推荐中的推广。
+#!category=去广告
+#!version=2026.12.02.1
+#!homepage=https://github.com/Imyukehan/surge-adblock
+#!author=Imyukehan; upstream: Biliverse, yfamilys, ddgksf2013, app2smile, blackmatrix7, deezertidal
+
+[Map Local]
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads data-type=text data="  " status-code=200
+^https?://(g-)?acs\.m\.goofish\.com/gw/mtop\.idle\.ad\.expose([/?]|$) data-type=text data="  " status-code=200
+
+[Body Rewrite]
+http-response-jq ^https?://(g-)?acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.recommend([/?]|$) 'if type == "object" and (.data | type) == "object" and (.data.cardList | type) == "array" then .data.cardList |= map(select((try .cardData.bizType catch null) != "mamaAD")) else . end'
+
+[MITM]
+hostname = %APPEND% acs.m.goofish.com, g-acs.m.goofish.com

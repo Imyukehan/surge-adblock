@@ -118,5 +118,86 @@
     "snapshot_date": "2026-10-10",
     "mock_body": "two ASCII spaces",
     "http2_mitm": "global h2 remains enabled for Bilibili PlayPause"
+  },
+  "collection": {
+    "version": "2026.12.02.1",
+    "scripts": [
+      {
+        "name": "smzdm_json.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/smzdm_json.js"
+      },
+      {
+        "name": "12306.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/12306.js"
+      },
+      {
+        "name": "startup.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/startup.js"
+      },
+      {
+        "name": "coolapk.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/coolapk.js"
+      },
+      {
+        "name": "quark.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/quark.js"
+      },
+      {
+        "name": "zhihu_openads.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/zhihu_openads.js"
+      },
+      {
+        "name": "amap.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js"
+      },
+      {
+        "name": "netease.adblock.js",
+        "url": "https://gist.githubusercontent.com/ddgksf2013/4f53b7c6083678df25fecc8ff68b52c4/raw/netease.adblock.js"
+      },
+      {
+        "name": "weibo_json.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/weibo_json.js"
+      },
+      {
+        "name": "redbook.ads.js",
+        "url": "https://royal-block-f6b1.q00.workers.dev/scripts/redbook.ads.js"
+      },
+      {
+        "name": "pixivAds.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/pixivAds.js"
+      },
+      {
+        "name": "zheye.min.js",
+        "url": "https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js"
+      },
+      {
+        "name": "tieba-json.js",
+        "url": "https://raw.githubusercontent.com/app2smile/rules/refs/heads/master/js/tieba-json.js"
+      },
+      {
+        "name": "tieba-proto.js",
+        "url": "https://raw.githubusercontent.com/app2smile/rules/refs/heads/master/js/tieba-proto.js"
+      },
+      {
+        "name": "bilibili-request.js",
+        "url": "https://github.com/Biliverse/ADBlock/releases/latest/download/request.bundle.js"
+      },
+      {
+        "name": "bilibili-response.js",
+        "url": "https://github.com/Biliverse/ADBlock/releases/latest/download/response.bundle.js"
+      },
+      {
+        "name": "amdc.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js"
+      },
+      {
+        "name": "cainiao_json.js",
+        "url": "https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/cainiao_json.js"
+      }
+    ],
+    "rule_sets": [
+      "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list",
+      "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list"
+    ]
   }
 }

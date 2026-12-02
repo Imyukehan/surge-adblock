@@ -1,0 +1,16 @@
+#!name=百度贴吧去广告
+#!desc=百度贴吧开屏、信息流和帖子广告。
+#!category=去广告
+#!version=2026.12.02.1
+#!homepage=https://github.com/Imyukehan/surge-adblock
+#!author=Imyukehan; upstream: Biliverse, yfamilys, ddgksf2013, app2smile, blackmatrix7, deezertidal
+
+[URL Rewrite]
+^https?://c\.tieba\.baidu\.com/c/f/forum/getAdInfo _ reject
+
+[Script]
+Adblock.tieba-json=type=http-response,pattern=^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplashAd|frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?),requires-body=1,script-path=https://raw.githubusercontent.com/app2smile/rules/refs/heads/master/js/tieba-json.js
+Adblock.tieba-proto=type=http-response,pattern=^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(b\/ad\/adBid|f\/(frs\/(page|threadlist|generalTabList)|ad\/getFeedAd|pb\/page|excellent\/personalized))\?cmd,requires-body=1,script-path=https://raw.githubusercontent.com/app2smile/rules/refs/heads/master/js/tieba-proto.js,binary-body-mode=1,max-size=2097152
+
+[MITM]
+hostname = %APPEND% c.tieba.baidu.com, tiebac.baidu.com

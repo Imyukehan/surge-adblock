@@ -1,0 +1,9 @@
+#!name=Maipo 兼容
+#!desc=在 Mac 上排除 Maipo 使用的 api.weibo.com HTTPS 解密。
+#!category=去广告
+#!version=2026.12.02.1
+#!homepage=https://github.com/Imyukehan/surge-adblock
+#!system=mac
+
+[MITM]
+hostname = %INSERT% -api.weibo.com

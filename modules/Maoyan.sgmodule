@@ -1,0 +1,12 @@
+#!name=猫眼去广告
+#!desc=猫眼指定尺寸和路径的广告素材。
+#!category=去广告
+#!version=2026.12.02.1
+#!homepage=https://github.com/Imyukehan/surge-adblock
+#!author=Imyukehan; upstream: Biliverse, yfamilys, ddgksf2013, app2smile, blackmatrix7, deezertidal
+
+[URL Rewrite]
+^https?:\/\/p0\.pipi\.cn\/mediaplus\/maoyantong_ads_fe\/(0fa3345c|2erwqe2f)\w+.jpg\?imageMogr2\/quality\/85 _ reject
+
+[MITM]
+hostname = %APPEND% p0.pipi.cn
