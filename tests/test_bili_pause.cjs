@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const moduleText = fs.readFileSync(path.join(root, 'modules', 'Bilibili.sgmodule'), 'utf8');
+const moduleText = fs.readFileSync(path.join(root, "Domestic-Adblock.sgmodule"), 'utf8');
 const rule = moduleText.split('\n').find(line => line.startsWith('Adblock.Bili.view.'));
 const pattern = new RegExp(rule.match(/pattern=([^,]+)/)[1]);
 const argument = rule.split('argument=')[1];

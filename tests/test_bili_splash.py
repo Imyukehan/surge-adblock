@@ -5,8 +5,8 @@ import re
 import shlex
 import subprocess
 
-module = (Path(__file__).resolve().parents[1] / "modules/Bilibili.sgmodule").read_text()
-line = next(line for line in module.splitlines() if line.startswith("http-response-jq "))
+module = (Path(__file__).resolve().parents[1] / "Domestic-Adblock.sgmodule").read_text()
+line = next(line for line in module.splitlines() if line.startswith("http-response-jq ") and "index/splash" in line)
 _, pattern, expression = line.split(maxsplit=2)
 expression = shlex.split(expression)[0]
 feed_script = next(line for line in module.splitlines() if line.startswith("Adblock.Bili.response.json"))

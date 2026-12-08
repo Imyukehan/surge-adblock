@@ -5,10 +5,10 @@ import re
 import shlex
 import subprocess
 
-module = Path(__file__).resolve().parents[1] / "modules/Goofish.sgmodule"
+module = Path(__file__).resolve().parents[1] / "Domestic-Adblock.sgmodule"
 lines = module.read_text().splitlines()
-mocks = [re.compile(line.split()[0]) for line in lines if "data-type=text" in line]
-_, pattern, expression = next(line for line in lines if line.startswith("http-response-jq ")).split(maxsplit=2)
+mocks = [re.compile(line.split()[0]) for line in lines if "data-type=text" in line and "goofish" in line]
+_, pattern, expression = next(line for line in lines if line.startswith("http-response-jq ") and "goofish" in line).split(maxsplit=2)
 expression = shlex.split(expression)[0]
 
 for host in ("acs.m.goofish.com", "g-acs.m.goofish.com"):

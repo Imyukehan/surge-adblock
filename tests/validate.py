@@ -88,37 +88,15 @@ def check_with_surge(modules, label):
 
 
 manifest = json.loads((ROOT / "sources.json").read_text())
-legacy = parse_module(ROOT / "Domestic-Adblock.sgmodule")
-assert legacy[0]["name"] == "国内常用网站与 App 去广告"
-legacy_scripts = inspect_scripts_and_rewrites(legacy[1])
-assert set(legacy_scripts.values()) == {source["url"] for source in manifest["scripts"]}
-check_with_surge([legacy], "legacy")
-
-collection = {}
-seen_names = set()
-all_scripts = {}
-for path in sorted((ROOT / "modules").glob("*.sgmodule")):
-    module = parse_module(path)
-    name = module[0]["name"]
-    assert name not in seen_names, name
-    seen_names.add(name)
-    scripts = inspect_scripts_and_rewrites(module[1])
-    assert not (all_scripts.keys() & scripts.keys()), path
-    all_scripts.update(scripts)
-    check_with_surge([module], path.name)
-    collection[path.stem] = module
-
-assert set(all_scripts.values()) == {source["url"] for source in manifest["collection"]["scripts"]}
-general_rules = collection["General"][1]["[Rule]"]
-bypass, *blocking = general_rules
-assert bypass.startswith("AND,((PROCESS-NAME,vphone-vm),")
-assert bypass.endswith(",DIRECT #!MACOS-ONLY")
-rule_sets = manifest["collection"]["rule_sets"]
-assert [line.split(",")[1] for line in blocking] == rule_sets
-assert all(f"(RULE-SET,{url})" in bypass for url in rule_sets)
-assert all(line.endswith(",update-interval=86400") for line in blocking)
-assert set(collection["General"][1]) == {"[Rule]"}
-assert collection["Maipo-Compatibility"][0]["system"] == "mac"
-
-check_with_surge(collection.values(), "all collection modules")
-print(f"OK: legacy + {len(collection)} modules, {len(all_scripts)} script entries, {len(set(all_scripts.values()))} upstream scripts")
+bundle = parse_module(ROOT / "Domestic-Adblock.sgmodule")
+maipo = parse_module(ROOT / "modules" / "Maipo-Compatibility.sgmodule")
+assert bundle[0]["name"] == "国内常用网站与 App 去广告"
+assert bundle[0]["version"] == manifest["module_version"]
+scripts = inspect_scripts_and_rewrites(bundle[1])
+assert set(scripts.values()) == {source["url"] for source in manifest["scripts"]}
+assert bundle[1]["[Rule]"] == ["DOMAIN,adstrategy.biz.weibo.com,REJECT"]
+assert maipo[0]["system"] == "mac"
+assert maipo[1] == {"[MITM]": ["hostname = %INSERT% -api.weibo.com"]}
+check_with_surge([bundle], "combined ad module")
+check_with_surge([bundle, maipo], "combined ad module with Maipo")
+print(f"OK: combined ad module and Maipo, {len(scripts)} script entries, {len(set(scripts.values()))} upstream scripts")

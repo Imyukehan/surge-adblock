@@ -1,32 +1,27 @@
 # 国内常用网站与 App 去广告
 
-适用于 Surge iOS 和 macOS 的模块合集。各模块在 Surge 的「去广告」分类下按需安装和启用。
+适用于 Surge iOS 和 macOS。一个模块包含 B 站、微博、淘宝、闲鱼、菜鸟、盒马、高德、知乎等国内常用 App 和网站的广告规则。
 
-## 模块目录
+## 安装和更新
 
-| 类别 | 模块 |
-| --- | --- |
-| 基础和兼容 | [通用去广告](modules/General.sgmodule) · [阿里系兼容](modules/Alibaba-Compatibility.sgmodule) · [Maipo 兼容](modules/Maipo-Compatibility.sgmodule) |
-| 内容社区 | [哔哩哔哩](modules/Bilibili.sgmodule) · [微博](modules/Weibo.sgmodule) · [知乎](modules/Zhihu.sgmodule) · [百度贴吧](modules/Tieba.sgmodule) · [小红书](modules/Xiaohongshu.sgmodule) · [酷安](modules/Coolapk.sgmodule) · [LOFTER](modules/Lofter.sgmodule) · [Pixiv](modules/Pixiv.sgmodule) · [大师兄影视](modules/Dashixiong.sgmodule) · [网易云音乐](modules/NetEaseMusic.sgmodule) |
-| 购物和生活 | [淘宝](modules/Taobao.sgmodule) · [闲鱼](modules/Goofish.sgmodule) · [菜鸟](modules/Cainiao.sgmodule) · [盒马](modules/Freshippo.sgmodule) · [天猫](modules/Tmall.sgmodule) · [天猫精灵](modules/TmallGenie.sgmodule) · [阿里巴巴](modules/Alibaba1688.sgmodule) · [大麦](modules/Damai.sgmodule) · [淘票票](modules/Taopiaopiao.sgmodule) · [考拉海购](modules/Kaola.sgmodule) · [一淘](modules/ETao.sgmodule) · [喵街](modules/Miaojie.sgmodule) · [京东](modules/JD.sgmodule) · [美团](modules/Meituan.sgmodule) · [拼多多](modules/Pinduoduo.sgmodule) · [什么值得买](modules/SMZDM.sgmodule) · [小米商城](modules/XiaomiShop.sgmodule) · [猫眼](modules/Maoyan.sgmodule) · [贝壳找房](modules/Beike.sgmodule) · [58 同城](modules/58.sgmodule) |
-| 出行和工具 | [高德地图](modules/Amap.sgmodule) · [飞猪](modules/Fliggy.sgmodule) · [滴滴出行](modules/Didi.sgmodule) · [携程](modules/Ctrip.sgmodule) · [铁路 12306](modules/Railway12306.sgmodule) · [百度网盘](modules/BaiduNetdisk.sgmodule) · [夸克](modules/Quark.sgmodule) · [UC 浏览器](modules/UC.sgmodule) · [米游社](modules/Miyoushe.sgmodule) · [脉脉](modules/Maimai.sgmodule) · [我的南京](modules/Nanjing.sgmodule) · [招商银行](modules/CMB.sgmodule) · [中国建设银行](modules/CCB.sgmodule) |
+在 Surge「模块 → 从 URL 安装模块」中输入：
 
-打开对应文件，复制 GitHub 的 `Raw` 链接，在 Surge「模块 → 从 URL 安装模块」中粘贴。使用本地文件时，从合集的 `modules` 目录选取需要的 `.sgmodule`，放到当前 Surge 配置文件所在目录，再到 Surge 的本地模块中启用。
+```text
+https://raw.githubusercontent.com/Imyukehan/surge-adblock/main/Domestic-Adblock.sgmodule
+```
 
-Mac 和 iPhone 可以使用同一文件，模块的开关在每台设备单独设置。使用 HTTPS 重写的 App 模块需要启用 HTTP 重写、脚本和 MITM，并在处理请求的设备上正确安装、信任 Surge 证书。通过 Mac 网关接管的设备也需要信任该 Mac 的 Surge 证书。B 站、闲鱼和天猫精灵的 JQ 重写需要 Surge iOS 5.14.0 或 Mac 5.9.0 及以上。
+已安装同一地址的用户可以在 Surge 更新模块。启用前请关闭此前拆分的 App 模块或 Ultra，避免规则重复。
 
-## 迁移旧合包
+需要启用 Surge 的 HTTP 重写、脚本和 MITM，并在接入的设备上安装并信任 Surge 证书。B 站、闲鱼和天猫精灵的 JQ 重写需要 Surge iOS 5.14.0 或 Mac 5.9.0 及以上。Mac 和 iPhone 可用同一链接，各设备的启用状态单独管理。
 
-- 在旧合包仍可用的情况下先准备所需子模块，再关闭 [旧合包](Domestic-Adblock.sgmodule) 和原版 Ultra，最后启用子模块。需要回退时先关子模块，再启用旧合包。
-- 现有配置已引用 ACL4SSR 的 `BanAD.list` 和 `BanProgramAD.list` 时，可以沿用原规则并跳过「通用去广告」。若迁到通用模块，先把模块的两项策略参数填为原策略组名，再移除配置中重复的规则。默认两项用 `REJECT`，模块内含 Mac 的 VPhone 广告放行。模块规则会排在配置规则前，迁移时检查现有的放行顺序。
-- 「阿里系兼容」集中处理 AMDC 调度及共用的广告素材。旧合包用户需要保留这部分行为时，可一起启用。菜鸟首页净化随「菜鸟」模块管理。「Maipo 兼容」仅在 Mac 启用，已有同名本地模块可继续沿用。
-- 哔哩哔哩模块通过 JQ 保留开屏条目和 ID，停用展示及预下载，并覆盖 `/x/v2/index/splash`。首页和 HTTP/2 视频页仍使用 Biliverse。
+Mac 上使用 Maipo 时，可单独启用 [Maipo 兼容](modules/Maipo-Compatibility.sgmodule)，排除 `api.weibo.com` 的 HTTPS 解密。
 
-## 上游更新
+## 规则范围
 
-「通用去广告」直接引用 ACL4SSR 的两份规则集。App 模块的 18 项远程脚本直接使用原作者的维护分支、Gist、Worker 或 Biliverse 最新正式版下载地址。Surge 默认每 24 小时重新下载这些外部资源。各 App 匹配哪些接口、使用哪些功能参数由本仓库维护，模块文件更新后需在 Surge 更新模块或替换本地模块文件。
-
-`sources.json` 的 `collection` 记录合集使用的上游地址。旧合包的脚本固定版本和 SHA256 保留在原有记录中，供回退和对照。模块按现有规则拆分，覆盖的是列出的广告接口。App 改接口和已缓存的开屏素材会影响实际效果。
+- B 站通过 JQ 保留开屏条目和 ID，停用展示及预下载，覆盖 `/x/v2/index/splash`。首页和 HTTP/2 视频页继续使用 Biliverse。
+- 微博拦广告策略域名及开屏、信息流和详情页推广。闲鱼覆盖两个开屏主机，并从商品推荐中过滤明确标记的广告卡。
+- 阿里系含 AMDC 调度处理和菜鸟首页净化。通用广告域名清单由 Surge 配置自行管理。
+- Surge 定期下载 `sources.json` 里列出的 18 项上游脚本。接口匹配和功能参数随本模块文件更新。
 
 ## 检查
 
@@ -38,10 +33,7 @@ curl -fsSL https://github.com/Biliverse/ADBlock/releases/latest/download/respons
 node tests/test_bili_pause.cjs /tmp/bili-response.bundle.js
 ```
 
-在装有 Surge 的 Mac 上，检查包括每个模块单独使用及合集一起使用的配置语法。B 站开屏测试需要 `jq`，视频页和暂停测试使用当前上游正式版。
-
 ## 来源
-
 
 - [Ultra 规则集合](https://yfamilys.com/module/adultra.sgmodule)
 - [Biliverse ADBlock](https://github.com/Biliverse/ADBlock)
@@ -54,8 +46,9 @@ node tests/test_bili_pause.cjs /tmp/bili-response.bundle.js
 
 上游作品保留原作者权利及各自许可。本仓库没有对第三方脚本授予额外许可。
 
-
 ## 更新记录
+
+- 2026.12.08.1 去广告合回原订阅地址，包含 B 站、微博和闲鱼的更新。Maipo 兼容为独立模块。
 
 - 2026.12.02.1 将旧合包拆为 43 个 App 模块、1 个通用模块及 2 个兼容模块。合集脚本和通用规则由 Surge 定期读取上游。B 站更新开屏处理，微博补广告策略域名，闲鱼补两类开屏请求并移除商品推荐中的明确广告卡。
 
